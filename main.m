@@ -31,12 +31,22 @@ do_replication = 0; % Flag 0/1 to replicate Figure 2 of BS 2013. This
 vfoptions                   = struct();
 vfoptions.verbose           = 0;
 vfoptions.lowmemory         = 0;
-vfoptions.separableReturnFn = 1; % NEW
+vfoptions.separableReturnFn = 0; % NEW
 vfoptions.tolerance         = 1e-9;
 vfoptions.howards           = 80;
 vfoptions.maxhowards        = 500;
-% Options for stationary distribution:
-simoptions                 = struct();
+vfoptions.howardsgreedy     = 0;
+vfoptions.gridinterplayer   = 0;
+vfoptions.ngridinterp       = 15;
+%vfoptions.divideandconquer = 0;
+
+% Distribution options
+simoptions=struct(); % Use default options for solving for stationary distribution
+simoptions.verbose = 0;
+simoptions.tolerance = 1e-8;
+simoptions.gridinterplayer = vfoptions.gridinterplayer;
+simoptions.ngridinterp     = vfoptions.ngridinterp;
+
 % Options for GE loop:
 heteroagentoptions.fminalgo=1;
 heteroagentoptions.maxiter=50;

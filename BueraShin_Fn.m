@@ -14,18 +14,15 @@ if do_GE==1
     %% Compute eqm objects
     Params.r=p_eqm.r;
     Params.w=p_eqm.w;
-    [~,Policy]=ValueFnIter_Case1(n_d,n_a,n_z,d_grid,a_grid,z_grid,pi_z,ReturnFn,Params,DiscountFactorParamNames,ReturnFnParamNames,vfoptions);
-    StationaryDist=StationaryDist_Case1(Policy,n_d,n_a,n_z,pi_z,simoptions);
-    AggVars=EvalFnOnAgentDist_AggVars_Case1(StationaryDist, Policy, FnsToEvaluate, Params, [], n_d, n_a, n_z, d_grid, a_grid, z_grid, [], simoptions);
-    ValuesOnGrid=EvalFnOnAgentDist_ValuesOnGrid_Case1(Policy, FnsToEvaluate, Params, [], n_d, n_a, n_z, d_grid, a_grid, z_grid, [], simoptions);
-else
-    tic
-    [~,Policy]=ValueFnIter_Case1(n_d,n_a,n_z,d_grid,a_grid,z_grid,pi_z,ReturnFn,Params,DiscountFactorParamNames,ReturnFnParamNames,vfoptions);
-    time_vfi = toc;
-    StationaryDist=StationaryDist_Case1(Policy,n_d,n_a,n_z,pi_z,simoptions);
-    AggVars=EvalFnOnAgentDist_AggVars_Case1(StationaryDist, Policy, FnsToEvaluate, Params, [], n_d, n_a, n_z, d_grid, a_grid, z_grid, [], simoptions);
-    ValuesOnGrid=EvalFnOnAgentDist_ValuesOnGrid_Case1(Policy, FnsToEvaluate, Params, [], n_d, n_a, n_z, d_grid, a_grid, z_grid, [], simoptions);
 end
+
+tic
+[~,Policy]=ValueFnIter_Case1(n_d,n_a,n_z,d_grid,a_grid,z_grid,pi_z,ReturnFn,Params,DiscountFactorParamNames,ReturnFnParamNames,vfoptions);
+time_vfi = toc;
+StationaryDist=StationaryDist_Case1(Policy,n_d,n_a,n_z,pi_z,simoptions);
+AggVars=EvalFnOnAgentDist_AggVars_Case1(StationaryDist, Policy, FnsToEvaluate, Params, [], n_d, n_a, n_z, d_grid, a_grid, z_grid, [], simoptions);
+ValuesOnGrid=EvalFnOnAgentDist_ValuesOnGrid_Case1(Policy, FnsToEvaluate, Params, [], n_d, n_a, n_z, d_grid, a_grid, z_grid, [], simoptions);
+
 
 %% Compute GE conditions
 
@@ -40,9 +37,9 @@ pol_e      = gather(ValuesOnGrid.entrepreneur); % dim: (a,z)
 pol_aprime = gather(squeeze(Policy(1,:,:,:))); % dim: (a,z)
 
 % Compute exit rate
-%[exit_E_to_W,entry_W_to_E] = fun_entry_exit(StationaryDist,pi_z,pol_e,pol_aprime,n_a,n_z);
-exit_E_to_W = NaN;
-entry_W_to_E = NaN;
+[exit_E_to_W,entry_W_to_E] = fun_entry_exit(StationaryDist,pi_z,pol_e,pol_aprime,n_a,n_z);
+%exit_E_to_W = exit_E_to_W;
+%entry_W_to_E = entry_W_to_E;
 
 % --- Targets using toolkit commands
 
