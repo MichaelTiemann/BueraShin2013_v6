@@ -23,8 +23,8 @@ end
 
 %% Flags and numerical options
 CreateFigures  = 0; % Flag 0/1 plot figures of initial steady-state
-do_GE          = 0; % 0 = partial equilibrium, 1 = general equilibrium
-do_replication = 0; % Flag 0/1 to replicate Figure 2 of BS 2013. This 
+do_GE          = 1; % 0 = partial equilibrium, 1 = general equilibrium
+do_replication = 1; % Flag 0/1 to replicate Figure 2 of BS 2013. This 
                     % requires repeatedly solving the s.s. for different
                     % lambdas
 % Options for value function iteration:
@@ -224,7 +224,7 @@ for ii=1:length(lambda_vec)
     end
 
     tic
-    [Outputs] = BueraShin_Fn(do_GE,Params,n_d,n_a,n_z,pi_z,d_grid,a_grid,z_grid,ReturnFn,FnsToEvaluate,GeneralEqmEqns,DiscountFactorParamNames,GEPriceParamNames,heteroagentoptions,simoptions,vfoptions);
+    [Outputs] = BueraShin_Fn(do_GE,Params,n_d,n_a,n_z,pi_z,d_grid,a_grid,z_grid,ReturnFn,FnsToEvaluate,GeneralEqmEqns,DiscountFactorParamNames,GEPriceParamNames,heteroagentoptions,simoptions,vfoptions,ReturnFnParamNames);
     toc
 
     %Aggregate quantities and prices

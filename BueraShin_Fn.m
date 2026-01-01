@@ -9,7 +9,7 @@ end
 
 if do_GE==1
     %% Compute GE
-    [p_eqm,~,~]=HeteroAgentStationaryEqm_Case1(n_d, n_a, n_z, 0, pi_z, d_grid, a_grid, z_grid, ReturnFn, FnsToEvaluate, GeneralEqmEqns, Params, DiscountFactorParamNames,ReturnFnParamNames, [], [], GEPriceParamNames,heteroagentoptions, simoptions, vfoptions);
+    [p_eqm,~,~]=HeteroAgentStationaryEqm_Case1(n_d, n_a, n_z, 0, pi_z, d_grid, a_grid, z_grid, ReturnFn, FnsToEvaluate, GeneralEqmEqns, Params, DiscountFactorParamNames,ReturnFnParamNames, [], [], GEPriceParamNames,heteroagentoptions, simoptions, vfoptions, []);
 
     %% Compute eqm objects
     Params.r=p_eqm.r;
